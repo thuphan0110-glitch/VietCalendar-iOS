@@ -21,8 +21,10 @@ jobs:
           test "$(gh api "repos/$repo/releases/481360341" --jq '.draft')" = true
           test "$(gh api "repos/$repo/releases/481360341" --jq '.tag_name')" = "$tag"
           gh run download 49251679504 --repo "$repo" --name VietCalendar-iPhone
-          gh api "repos/$repo/contents/docs/VietCalendar-iOS.pdf?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > VietCalendar-iOS.pdf
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "$GITHUB_API_URL/repos/$repo/contents/docs/VietCalendar-iOS.pdf?ref=$GITHUB_SHA" -o VietCalendar-iOS.pdf
           echo 'c4c4dbaea8852807a4c43341a045f044d049d57000c02e6c202d17ce75482cef  VietCalendar-20002-Unsigned.ipa' > SHA256SUMS.txt
           echo 'd68be7ce418c96abd7fc27ffd6eb9ac829d81917c177a40e57f49229ba37bd17  VietCalendar-iOS.pdf' >> SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-          gh release upload "$tag" --repo "$repo" VietCalendar-20002-Unsigned.ipa VietCalendar-iOS.pdf SHA256SUMS.txt
+          for asset in VietCalendar-20002-Unsigned.ipa VietCalendar-iOS.pdf SHA256SUMS.txt; do
+            curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' --data-binary "@$asset" "https://uploads.github.com/repos/$repo/releases/481360341/assets?name=$asset" | jq '{name,size,digest}'
+          done
