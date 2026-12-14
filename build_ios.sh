@@ -45,6 +45,7 @@ case "$mode" in
         fi
         sleep 1
       done
+      xcrun simctl io "$udid" screenshot "$out/smoke.png" || true
       echo "No success marker from simulator" >&2
       exit 1
     fi

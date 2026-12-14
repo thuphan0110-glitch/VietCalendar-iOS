@@ -1,18 +1,45 @@
 name: Viet Calendar - Tao IPA cho iPhone
 on:
   workflow_dispatch:
+    inputs:
+      use_macos15:
+        description: "Use the macOS 15 standard runner with Xcode 26"
+        type: boolean
+        default: false
+      simulator:
+        description: "Launch and check the app on an iOS 26 simulator"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.use_macos15 && 'macos-15' || 'macos-26' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+
+      - name: Select Xcode 26 on macOS 15
+        if: inputs.use_macos15
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON' >> "$GITHUB_ENV"
+          from pathlib import Path
+          import re
+          versions = []
+          for p in Path('/Applications').glob('Xcode_26*.app'):
+              match = re.fullmatch(r'Xcode_(26(?:[.][0-9]+)*)[.]app', p.name)
+              if match and (p/'Contents/Developer').exists():
+                  versions.append((tuple(map(int,match[1].split('.'))),p))
+          if not versions:
+              raise SystemExit('No stable Xcode 26 on this runner')
+          print(f'DEVELOPER_DIR={max(versions)[1]}/Contents/Developer')
+          PYTHON
 
       - name: Verify and prepare the iOS project
         shell: bash
@@ -59,4 +86,23 @@ jobs:
           name: VietCalendar-iPhone
           path: export/
           if-no-files-found: error
+          retention-days: 7
+
+
+      - name: Launch on iPhone simulator and verify storage
+        if: inputs.simulator
+        shell: bash
+        run: |
+          xcrun simctl list runtimes
+          IOS_MAJOR=26 bash build_ios.sh smoke
+
+      - name: Collect simulator evidence
+        if: always() && inputs.simulator
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: VietCalendar-iOS26-Test
+          path: |
+            build/ios/smoke.txt
+            build/ios/smoke.png
+          if-no-files-found: warn
           retention-days: 7
