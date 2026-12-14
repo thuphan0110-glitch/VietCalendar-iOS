@@ -6,6 +6,10 @@ on:
         description: "Use the macOS 15 standard runner with Xcode 26"
         type: boolean
         default: false
+      use_intel:
+        description: "Use the macOS 26 Intel standard runner instead of Apple Silicon"
+        type: boolean
+        default: false
       simulator:
         description: "Launch and check the app on an iOS 26 simulator"
         type: boolean
@@ -16,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ inputs.use_macos15 && 'macos-15' || 'macos-26' }}
+    runs-on: ${{ inputs.use_intel && 'macos-26-intel' || inputs.use_macos15 && 'macos-15' || 'macos-26' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -24,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Select Xcode 26 on macOS 15
-        if: inputs.use_macos15
+        if: inputs.use_macos15 && !inputs.use_intel
         shell: bash
         run: |
           set -euo pipefail
