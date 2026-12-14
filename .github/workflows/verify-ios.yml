@@ -1,0 +1,32 @@
+name: Verify iPhone simulator launch separately
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26-intel
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify iOS 26 launch, user interaction and data storage
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list runtimes
+          phone="$(python3 ios/select_simulator.py 26)"
+          xcrun simctl list devices available | grep -F "$phone"
+          xcrun simctl boot "$phone" || xcrun simctl list devices booted | grep -F "$phone"
+          IOS_MAJOR=26 bash build_ios.sh smoke
+      - name: Collect simulator evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: VietCalendar-iOS26-Test
+          path: |
+            build/ios/smoke.txt
+            build/ios/smoke.png
+          if-no-files-found: warn
+          retention-days: 7
