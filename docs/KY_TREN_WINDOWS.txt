@@ -1,0 +1,16 @@
+﻿Việt Calendar 2.0.0 • Dành cho iPhone từ iOS 26.0
+Sau khi có VietCalendar-20002-Unsigned.ipa từ GitHub Actions, thực hiện các bước sau.
+
+2. KÝ VÀ CÀI TRÊN WINDOWS
+
+• Sideloadly là phần mềm bên thứ ba cần dùng tài khoản Apple để ký. Chỉ tiếp tục nếu bạn tin tưởng công cụ. Tải bản Windows từ https://sideloadly.io/ và làm theo yêu cầu của nhà cung cấp về iTunes, iCloud và trình điều khiển. Không gửi mật khẩu, mã xác thực hoặc khóa riêng qua chat. Không đưa tài khoản Apple vào GitHub.
+• Kết nối iPhone qua USB, mở khóa và chọn Tin cậy khi được hỏi. Mở Sideloadly, chọn đúng iPhone ở iDevice. Kéo tệp VietCalendar-20002-Unsigned.ipa vào ô IPA. Không bật tùy chọn đổi tên ứng dụng.
+• Dùng tài khoản Apple của bạn trong Sideloadly và nhấn Start. Hoàn tất xác minh nếu được yêu cầu. Đợi thông báo cài thành công trước khi rút cáp.
+• Nếu iPhone báo nhà phát triển chưa được tin cậy, vào Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị, chọn đúng tài khoản của bạn và xác nhận tin cậy. Nếu iOS yêu cầu Chế độ nhà phát triển, vào Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển, bật rồi khởi động lại và xác nhận. Không tin cậy hồ sơ lạ.
+• Mở ứng dụng. Khi dùng biểu tượng nhỏ có nhãn, tên mong đợi là Việt Calendar. Trên đầu giao diện là VIỆT CALENDAR. Kiểm tra lịch ngày 16/02/2026 và thử thêm một ghi chú, đóng rồi mở lại.
+
+3. DUY TRÌ VÀ XỬ LÝ LỖI
+
+• Tài khoản Apple miễn phí thường chỉ ký được 7 ngày. Ký lại trước khi hết hạn bằng cùng tài khoản, cùng định danh và cùng tệp IPA. Không cần tạo IPA lại mỗi tuần. Xuất JSON dự phòng trước khi cài lại, không gỡ ứng dụng nếu chưa sao lưu.
+• Nếu Sideloadly không nhận máy, kiểm tra cáp, trạng thái mở khóa, xác nhận tin cậy và yêu cầu tải trình điều khiển Windows trên trang chính thức.
+• Gói này chỉ dùng cho iOS. Tệp Cai-tren-iPhone.command trong mã nguồn là tiện ích dành cho người dùng có máy Mac, bỏ qua trên Windows.

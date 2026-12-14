@@ -1,0 +1,102 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        A00000000000000000000001 = {
+            isa = PBXProject;
+            attributes = { BuildIndependentTargetsInParallel = YES; };
+            buildConfigurationList = A00000000000000000000004;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = vi;
+            hasScannedForEncodings = 0;
+            knownRegions = (vi, Base,);
+            mainGroup = A00000000000000000000002;
+            productRefGroup = A00000000000000000000003;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (B00000000000000000000001,);
+        };
+        A00000000000000000000002 = {
+            isa = PBXGroup;
+            children = (
+                C00000000000000000000001,
+                C00000000000000000000002,
+                C00000000000000000000003,
+                C00000000000000000000004,
+                C00000000000000000000005,
+                C00000000000000000000006,
+                C00000000000000000000007,
+                C00000000000000000000008,
+                A00000000000000000000003,
+            );
+            sourceTree = "<group>";
+        };
+        A00000000000000000000003 = {isa = PBXGroup; children = (B00000000000000000000002,); name = Products; sourceTree = "<group>"; };
+        A00000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000005,A00000000000000000000006,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        A00000000000000000000005 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                SDKROOT = iphoneos;
+                IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+                CLANG_ENABLE_MODULES = YES;
+                SWIFT_VERSION = 5.0;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+                DEBUG_INFORMATION_FORMAT = dwarf;
+                ENABLE_TESTABILITY = YES;
+                ONLY_ACTIVE_ARCH = YES;
+            };
+            name = Debug;
+        };
+        A00000000000000000000006 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                SDKROOT = iphoneos;
+                IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+                CLANG_ENABLE_MODULES = YES;
+                SWIFT_VERSION = 5.0;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                SWIFT_OPTIMIZATION_LEVEL = "-O";
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+                ENABLE_NS_ASSERTIONS = NO;
+                VALIDATE_PRODUCT = YES;
+            };
+            name = Release;
+        };
+        B00000000000000000000001 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = B00000000000000000000003;
+            buildPhases = (E00000000000000000000001,E00000000000000000000002,E00000000000000000000003,);
+            buildRules = ();
+            dependencies = ();
+            name = VietCalendar;
+            productName = VietCalendar;
+            productReference = B00000000000000000000002;
+            productType = "com.apple.product-type.application";
+        };
+        B00000000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VietCalendar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        B00000000000000000000003 = {isa = XCConfigurationList; buildConfigurations = (B00000000000000000000004,B00000000000000000000005,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        B00000000000000000000004 = {isa = XCBuildConfiguration; baseConfigurationReference = C00000000000000000000008; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = vn.vietcalendar.app; }; name = Debug; };
+        B00000000000000000000005 = {isa = XCBuildConfiguration; baseConfigurationReference = C00000000000000000000008; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = vn.vietcalendar.app; }; name = Release; };
+        C00000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Application.swift; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/CalendarController.swift; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/EventStore.swift; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = App/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.html; path = ../dist/index.html; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = SOURCE_ROOT; };
+        C00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Calendar.xcconfig; sourceTree = SOURCE_ROOT; };
+        D00000000000000000000001 = {isa = PBXBuildFile; fileRef = C00000000000000000000001; };
+        D00000000000000000000002 = {isa = PBXBuildFile; fileRef = C00000000000000000000002; };
+        D00000000000000000000003 = {isa = PBXBuildFile; fileRef = C00000000000000000000003; };
+        D00000000000000000000004 = {isa = PBXBuildFile; fileRef = C00000000000000000000004; };
+        D00000000000000000000005 = {isa = PBXBuildFile; fileRef = C00000000000000000000005; };
+        D00000000000000000000006 = {isa = PBXBuildFile; fileRef = C00000000000000000000006; };
+        E00000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (D00000000000000000000001,D00000000000000000000002,D00000000000000000000003,); runOnlyForDeploymentPostprocessing = 0; };
+        E00000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        E00000000000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (D00000000000000000000004,D00000000000000000000005,D00000000000000000000006,); runOnlyForDeploymentPostprocessing = 0; };
+    };
+    rootObject = A00000000000000000000001;
+}

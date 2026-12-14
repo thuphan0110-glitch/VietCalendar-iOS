@@ -1,0 +1,10 @@
+.DS_Store
+build/
+**/xcuserdata/
+*.mobileprovision
+*.p12
+*.p8
+*.cer
+*.ipa
+*.xcarchive/
+__pycache__/

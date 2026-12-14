@@ -1,0 +1,30 @@
+index.html 124477 3217ffaa2662c17ef9ac172c3a02f1a862265e17712d8eee9fc851354ab03d57
+PASS iOS references, plist, privacy, AppIcon hashes, SVG and bridge markers (static only)
+PASS Home Screen = Việt Calendar | UI = VIỆT CALENDAR | 2.0.0 (20002) | CSP digest
+PASS profile checks on fixtures only: 1 accepted, 11 rejected
+PASS Gregorian leap and boundaries
+Dates checked: 73414
+PASS 73,414 dates roundtrip across supported range
+PASS Independent published anchor dates
+PASS Holiday policy: fixed only and effective years
+PASS Gregorian recurrence and leap-day rules
+PASS Lunar recurrence and leap-month fallback
+PASS Lunar 30th-day fallback
+PASS Schema rejects invalid dates and duplicate IDs
+8 test groups passed
+PASS lunar table continuity and sequence: 2523 rows
+PASS 73414 dates, 1353 fixed holiday matches, 155508 next-year lunar recurrence checks
+PASS 4 independent published dates
+PASS 60 UTC+7 midnight checks in four host zones
+PASS 201 Tết windows. Last day of month 12: { '29': 79, '30': 122 }
+PASS Swift syntax for iOS device + debug simulator, without SDK type checking
+PASS Swift EventStore load, save, reload, export, size, invalid UTF-8, write lock
+Playwright WebKit 26.5 mock iOS bridge
+PASS UI Tết, 30/4, create recurring lunar note, reload, search, escaping, export, merge, corrupt input
+PASS 390 763 light 16
+PASS 320 520 dark 26
+PASS 375 620 light 16
+PASS 430 820 dark 16
+PASS 740 350 light 16
+PASS 1024 722 dark 20
+PASS no page exceptions or HTTP(S) requests

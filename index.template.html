@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,@favicon.svg@">
+<link rel="apple-touch-icon" href="data:image/png;base64,@apple-touch-icon_180.png@">
+<meta name="viewport"  content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FAFAF8"><meta name="color-scheme" content="light dark"><title>VIỆT CALENDAR · 2.0.0</title><style>/*CSS*/</style></head>
+<body><div class="app" inert>
+<header><div class="brand"><img class="logo" src="data:image/svg+xml;base64,@VIET_CALENDAR_MASTER.svg@" width="40" height="40" alt=""><div class="brand-name">VIỆT CALENDAR<small>LỊCH ÂM DƯƠNG VIỆT NAM</small></div><button id="today" class="today-btn">Hôm nay</button><button id="agenda" class="icon-btn" aria-label="Tìm kiếm và ngày sắp tới" title="Ngày quan trọng"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg></button><button id="menu" class="icon-btn" aria-label="Cài đặt, sao lưu và thông tin" title="Cài đặt, sao lưu và thông tin">⋯</button></div>
+<div class="nav"><label>NGÀY<select id="day" aria-label="Ngày"></select></label><label>THÁNG<select id="month" aria-label="Tháng"></select></label><label>NĂM<span class="year-group"><input id="year" type="text" inputmode="numeric" maxlength="4" aria-label="Nhập năm"><select id="yearList" aria-label="Chọn năm" title="Chọn năm"></select></span></label></div>
+<div class="week" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span class="sat">T7</span><span class="sun">CN</span></div></header>
+<main id="calendar" tabindex="0" aria-label="Lịch tháng cuộn dọc"></main>
+<div id="selectedPanel" aria-live="polite" hidden><div class="selection"><div><strong id="selectedDate"></strong><span id="selectedLunar"></span></div><button id="unselect" class="icon-btn" aria-label="Bỏ chọn ngày">×</button></div><div id="selectedInfo"></div><button id="marking" class="marking">Tùy chỉnh đánh dấu <span>›</span></button></div>
+<footer><span><i class="legend holiday"></i>Nghỉ lễ cố định</span><span><i class="legend personal"></i>Cá nhân</span></footer>
+</div><dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-head"><h2 id="sheetTitle"></h2><button id="closeSheet" class="icon-btn" aria-label="Đóng">×</button></div><div id="sheetBody" class="sheet-body"></div></dialog><div id="toast" role="status" aria-live="polite"></div><script>const LUNAR_MONTHS=/*LUNAR*/;
+/*CORE*/
+/*ADAPTER*/
+/*DATA*/
+/*APP*/</script></body></html>

@@ -1,0 +1,62 @@
+name: Viet Calendar - Tao IPA cho iPhone
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify and prepare the iOS project
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh ios/ci_scripts/ci_post_clone.sh
+          node test_core.cjs
+          node tests/calendar_qa.cjs
+
+      - name: Build Release for physical iPhone
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcodebuild -project ios/VietCalendar.xcodeproj -scheme VietCalendar \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build
+
+      - name: Verify iPhone bundle and package for signing on Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/VietCalendar.app"
+          test -s "$app/Assets.car"
+          test -s "$app/PrivacyInfo.xcprivacy"
+          cmp dist/index.html "$app/index.html"
+          test "$(plutil -extract CFBundleDisplayName raw -o - "$app/Info.plist")" = 'Việt Calendar'
+          test "$(plutil -extract CFBundleVersion raw -o - "$app/Info.plist")" = '20002'
+          test "$(plutil -extract DTPlatformName raw -o - "$app/Info.plist")" = iphoneos
+          xcrun lipo "$app/VietCalendar" -verify_arch arm64
+          mkdir -p package/Payload export
+          ditto "$app" package/Payload/VietCalendar.app
+          (cd package && /usr/bin/zip -qry ../export/VietCalendar-20002-Unsigned.ipa Payload)
+          cd export
+          unzip -tq VietCalendar-20002-Unsigned.ipa
+          shasum -a 256 VietCalendar-20002-Unsigned.ipa > SHA256.txt
+          echo 'Unsigned IPA. Sign locally on Windows before installation.' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: VietCalendar-iPhone
+          path: export/
+          if-no-files-found: error
+          retention-days: 7
