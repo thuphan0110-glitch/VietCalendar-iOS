@@ -1,0 +1,14 @@
+CFBundleIdentifier vn.vietcalendar.app
+CFBundleDisplayName Việt Calendar
+CFBundleShortVersionString 2.0.0
+CFBundleVersion 20002
+DTPlatformName iphoneos
+DTXcode 2660
+DTXcodeBuild 17F113
+DTSDKName iphoneos26.5
+MinimumOSVersion 26.0
+UIDeviceFamily [1, 2]
+CFBundleSupportedPlatforms ['iPhoneOS']
+PASS Mach-O arm64, platform iOS, executable, WebKit UI, privacy, assets, display name
+Embedded profile: False LC_CODE_SIGNATURE: False
+SHA256 c4c4dbaea8852807a4c43341a045f044d049d57000c02e6c202d17ce75482cef Size 180280

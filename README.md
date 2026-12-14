@@ -1,12 +1,14 @@
-# Hướng dẫn build trên đám mây
-
-Xem [CLOUD.md](CLOUD.md) để chọn GitHub Actions trên Windows hoặc Xcode Cloud của Apple.
-
 # Việt Calendar • iOS 2.0.0 (20002)
 
-**Trạng thái bàn giao ngày 14/12/2026** — Đã tạo tài nguyên lịch ngoại tuyến, mã nguồn Swift, dự án Xcode, công cụ ký và kiểm tra. Chưa có tệp IPA, chữ ký Apple, kết quả biên dịch Xcode hoặc cài đặt iPhone. Gói ZIP không cài trực tiếp được. Đừng đổi đuôi ZIP thành IPA.
+**[Việt Calendar 2.0.0 cho iOS • Tải về để cài từ Windows](https://github.com/thuphan0110-glitch/VietCalendar-iOS/releases/tag/ios-2.0.0-20002)**
 
-## Cách ngắn nhất để chạy trên một iPhone
+[Xcode 26.6 trên GitHub Actions](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49251679504) đã tạo bản Release ARM64 cho iPhone và iPad từ iOS 26.0. Tệp **VietCalendar-20002-Unsigned.ipa** chưa được ký Apple. Để cài từ Windows, chọn IPA này trong Sideloadly sau khi đọc [hướng dẫn](docs/KY_TREN_WINDOWS.txt). Không đưa mật khẩu hoặc mã xác thực lên GitHub. Chưa cài thử trên thiết bị thật.
+
+Sau khi tạo IPA, lượt kiểm tra giả lập đầu tiên hết thời gian. Theo dõi [lần chạy riêng trên iOS 26](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49253693904). Ứng dụng chưa được thử trên thiết bị thật.
+
+Xem [báo cáo bản build](qa/BUILD.md), [hướng dẫn build trên đám mây](CLOUD.md) và [tài liệu PDF](docs/VietCalendar-iOS.pdf).
+
+## Chạy bằng Xcode trên máy Mac
 
 1. Dùng Mac có Xcode và SDK phù hợp với iOS trên máy. Dự án giữ yêu cầu iOS 26.0 trở lên và hỗ trợ iPhone, iPad như nguồn gốc.
 2. Mở **ios/VietCalendar.xcodeproj** sau khi giải nén toàn bộ thư mục. Tài nguyên dist/index.html đã được tạo sẵn. Chọn tài khoản trong Xcode → Settings → Accounts.

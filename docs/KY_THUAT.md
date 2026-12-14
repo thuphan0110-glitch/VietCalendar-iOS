@@ -67,9 +67,9 @@ bash tests/check.sh
 
 Xem qa/results.txt cho kết quả. Các kiểm tra tính nhất quán bao phủ bảng ngày và thuật toán của dự án. Chúng không phải xác minh thiên văn độc lập cho mọi ngày. Việc phân tích cú pháp Swift không xác nhận kiểu với UIKit. Phép thử lưu trữ chạy trong thư mục tạm bằng Swift trên Linux, không đo Data Protection iOS. WebKit dùng bộ mô phỏng phản hồi, không chạy Files hay Share Sheet thật. Mẫu kiểm tra hồ sơ ký là dữ liệu giả lập. Không có bằng chứng ký Apple trong gói này.
 
-## Nghiệm thu còn cần thực hiện trên Apple
+## Kiểm tra lại trên Apple
 
-1. Build Debug và Release trong Xcode. Chạy smoke cho phiên bản iOS có runtime. Kết quả mong đợi là build/ios/smoke.txt và smoke.png. Gói simulator không chạy trên iPhone.
+1. Xem kết quả đã thực hiện tại qa/BUILD.md. Khi thay đổi ứng dụng, build lại Debug và Release trong Xcode. Chạy smoke cho phiên bản iOS có runtime. Kết quả mong đợi là build/ios/smoke.txt và smoke.png. Gói simulator không chạy trên iPhone.
 2. Kiểm tra biểu tượng thường, tối, phủ màu. Kiểm tra tên dưới biểu tượng, tên tiêu đề và hộp thoại. Xoay máy, thử bàn phím, VoiceOver, cỡ chữ lớn, iPad đa nhiệm.
 3. Đối chiếu 09/02/2024 (30 Chạp) và 16/02/2026 (29 Chạp) cùng ba ngày tiếp theo. Chọn 30/4 và xem ghi chú. Thử chuyển ngày lúc nửa đêm theo giờ Việt Nam.
 4. Thêm, sửa, bỏ một lần và xóa cả chuỗi. Đóng hẳn, mở lại và khởi động lại máy. Kiểm tra sao lưu, nhập, hợp nhất, hủy và từ chối tệp sai. Thử khi khóa máy, gần đầy bộ nhớ và sau nâng cấp.

@@ -1,10 +1,10 @@
 # Việt Calendar trên máy Mac đám mây
 
-Gói nguồn này đã tách sẵn dự án để dùng trực tiếp trong Git. Giữ cả thư mục .github và đặt các tệp ở gốc kho. Không đưa mật khẩu Apple, khóa ký, mã xác minh hoặc dữ liệu cá nhân vào kho. Chưa có lần chạy Xcode nào được xác nhận trong gói này.
+Gói nguồn này đã tách sẵn dự án để dùng trực tiếp trong Git. Giữ cả thư mục .github và đặt các tệp ở gốc kho. Không đưa mật khẩu Apple, khóa ký, mã xác minh hoặc dữ liệu cá nhân vào kho. Xem [lần build iOS bằng Xcode trên GitHub Actions](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49251679504).
 
 ## GitHub Actions từ Windows
 
-Dùng GitHub Desktop để đưa nội dung đã giải nén vào một kho riêng tư. Trong kho phải có .github/workflows/build-ios.yml và ios/VietCalendar.xcodeproj. Kiểm tra quyền truy cập và hạn mức macOS của kho trước khi chạy. Chỉ chạy khi bạn chấp nhận mức sử dụng tương ứng. Thời gian tối đa mỗi lượt là 10 phút. Workflow không chạy tự động khi đẩy mã.
+Có thể sử dụng kho sẵn có hoặc dùng GitHub Desktop để đưa nội dung đã giải nén vào kho của bạn. Trong kho phải có .github/workflows/build-ios.yml và ios/VietCalendar.xcodeproj. Kiểm tra quyền truy cập và hạn mức macOS của kho trước khi chạy. Chỉ chạy khi bạn chấp nhận mức sử dụng tương ứng. Thời gian tối đa mỗi lượt là 10 phút. Workflow không chạy tự động khi đẩy mã.
 
 Chọn Actions → Viet Calendar - Tao IPA cho iPhone → Run workflow. Bật use_macos15 để chọn macOS 15 với Xcode 26, hoặc giữ mặc định macOS 26. Nếu máy Apple Silicon phải chờ lâu, có thể bật use_intel để chạy trên macOS 26 Intel. Đích biên dịch cho iPhone vẫn là arm64. Bật simulator để cài và chạy thử trên iPhone ảo sau khi đã lưu IPA. Máy ảo sẽ chuẩn bị tài nguyên, chạy thử thuật toán, biên dịch bản iPhone arm64 bằng Xcode và đối chiếu gói ứng dụng. Nếu thành công, tải VietCalendar-iPhone trong Artifacts. Giải nén để lấy VietCalendar-20002-Unsigned.ipa. Tệp này cần ký bằng tài khoản Apple trước khi cài. Hướng dẫn Windows về Sideloadly nằm trong docs/KY_TREN_WINDOWS.txt. Sideloadly là công cụ bên thứ ba. Không nhập thông tin Apple vào GitHub.
 
@@ -20,3 +20,7 @@ Theo hướng dẫn của Apple, lần cấu hình đầu tiên cần Xcode trê
 Tài liệu của Apple
 - https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow
 - https://developer.apple.com/documentation/xcode/writing-custom-build-scripts
+
+## Kiểm tra riêng bằng giả lập
+
+Nếu bước giả lập vượt giới hạn 10 phút, chọn Actions → Verify iPhone simulator launch separately → Run workflow. Quy trình này dùng máy macOS 26 Intel tiêu chuẩn trong tối đa 18 phút. Nó kiểm tra ứng dụng ở chế độ Debug và không tạo IPA mới.
