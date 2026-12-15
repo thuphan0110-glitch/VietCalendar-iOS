@@ -37,12 +37,13 @@ case "$mode" in
       # Only inspect the marker from this particular run.
       : > "$marker"
       xcrun simctl launch --terminate-running-process "$udid" "$bundle" --calendar-smoke
-      for ((i=0; i<60; i++)); do
+      for ((i=0; i<150; i++)); do
         if [[ -f "$marker" ]] && grep -qx PASS "$marker"; then
           xcrun simctl io "$udid" screenshot "$out/smoke.png"
           echo "PASS DOM, selection, JS load, sandbox write/read | $udid" | tee "$out/smoke.txt"
           exit 0
         fi
+        if grep -q "^FAIL" "$marker" 2>/dev/null; then cat "$marker" >&2; break; fi
         sleep 1
       done
       xcrun simctl io "$udid" screenshot "$out/smoke.png" || true

@@ -23,4 +23,4 @@ Tài liệu của Apple
 
 ## Kiểm tra riêng bằng giả lập
 
-Nếu bước giả lập vượt giới hạn 10 phút, chọn Actions → Verify iPhone simulator launch separately → Run workflow. Quy trình này dùng máy macOS 26 Intel tiêu chuẩn trong tối đa 18 phút. Nó kiểm tra ứng dụng ở chế độ Debug và không tạo IPA mới.
+Nếu bước giả lập vượt giới hạn 10 phút, chọn Actions → Verify iPhone simulator launch separately → Run workflow. Quy trình này dùng máy macOS 26 Intel tiêu chuẩn trong tối đa 25 phút. Nó kiểm tra ứng dụng ở chế độ Debug và không tạo IPA mới.

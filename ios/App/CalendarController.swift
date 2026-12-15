@@ -234,16 +234,18 @@ final class CalendarController: UIViewController, WKNavigationDelegate, WKUIDele
         }
         return false;
         """
-        Task {
-            do {
-                let result = try await webView.callAsyncJavaScript(probe, arguments: [:], in: nil, in: .page)
-                guard result as? Bool == true else { return }
-                let marker = FileManager.default.temporaryDirectory.appendingPathComponent("calendar-smoke-ok")
-                try Data("PASS".utf8).write(to: marker, options: .atomic)
-            } catch {
-                assertionFailure("Calendar smoke test failed")
+        webView.callAsyncJavaScript(probe, arguments: [:], in: nil, in: .page,
+                                    completionHandler: { result in
+            let marker = FileManager.default.temporaryDirectory.appendingPathComponent("calendar-smoke-ok")
+            let status: String
+            switch result {
+            case .success(let value):
+                status = (value as? Bool) == true ? "PASS" : "FAIL: calendar or storage mismatch"
+            case .failure(let error):
+                status = "FAIL: WebKit error " + String((error as NSError).code)
             }
-        }
+            try? Data(status.utf8).write(to: marker, options: .atomic)
+        })
         #endif
     }
 }
