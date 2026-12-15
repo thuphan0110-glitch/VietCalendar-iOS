@@ -1,10 +1,10 @@
 # Việt Calendar • iOS 2.0.0 (20002)
 
-**[Việt Calendar 2.0.0 cho iOS • Tải về để cài từ Windows](https://github.com/thuphan0110-glitch/VietCalendar-iOS/releases/tag/ios-2.0.0-20002)**
+**[Việt Calendar 2.0.0 cho iOS • Tải về để cài từ Windows](https://github.com/thuphan0110-glitch/VietCalendar-iOS/releases/tag/ios-2.0.0-20002-r2)**
 
-[Xcode 26.6 trên GitHub Actions](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49251679504) đã tạo bản Release ARM64 cho iPhone và iPad từ iOS 26.0. Tệp **VietCalendar-20002-Unsigned.ipa** chưa được ký Apple. Để cài từ Windows, chọn IPA này trong Sideloadly sau khi đọc [hướng dẫn](docs/KY_TREN_WINDOWS.txt). Không đưa mật khẩu hoặc mã xác thực lên GitHub. Chưa cài thử trên thiết bị thật.
+[Xcode 26.6 trên GitHub Actions](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49425462695) đã tạo bản Release ARM64 cho iPhone và iPad từ iOS 26.0. Tệp **VietCalendar-20002-Unsigned.ipa** chưa được ký Apple. Để cài từ Windows, chọn IPA này trong Sideloadly sau khi đọc [hướng dẫn](docs/KY_TREN_WINDOWS.txt). Không đưa mật khẩu hoặc mã xác thực lên GitHub. Chưa cài thử trên thiết bị thật.
 
-Sau khi tạo IPA, lượt kiểm tra giả lập đầu tiên hết thời gian. Theo dõi [lần chạy riêng trên iOS 26](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49253693904). Ứng dụng chưa được thử trên thiết bị thật.
+[Kiểm thử iPhone giả lập](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49425459713) đã đạt. Bản Debug hiển thị đúng tiêu đề, chọn được ngày hiện tại và đọc lại đúng dữ liệu đã ghi qua WebKit. [Xem ảnh trên giả lập](qa/iPhone.png).
 
 Xem [báo cáo bản build](qa/BUILD.md), [hướng dẫn build trên đám mây](CLOUD.md) và [tài liệu PDF](docs/VietCalendar-iOS.pdf).
 

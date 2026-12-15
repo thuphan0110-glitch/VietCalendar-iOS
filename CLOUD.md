@@ -1,6 +1,6 @@
 # Việt Calendar trên máy Mac đám mây
 
-Gói nguồn này đã tách sẵn dự án để dùng trực tiếp trong Git. Giữ cả thư mục .github và đặt các tệp ở gốc kho. Không đưa mật khẩu Apple, khóa ký, mã xác minh hoặc dữ liệu cá nhân vào kho. Xem [lần build iOS bằng Xcode trên GitHub Actions](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49251679504).
+Gói nguồn này đã tách sẵn dự án để dùng trực tiếp trong Git. Giữ cả thư mục .github và đặt các tệp ở gốc kho. Không đưa mật khẩu Apple, khóa ký, mã xác minh hoặc dữ liệu cá nhân vào kho. Xem [lần build iOS bằng Xcode trên GitHub Actions](https://github.com/thuphan0110-glitch/VietCalendar-iOS/actions/runs/49425462695).
 
 ## GitHub Actions từ Windows
 
